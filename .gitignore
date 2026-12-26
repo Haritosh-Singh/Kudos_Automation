@@ -1,0 +1,13 @@
+.venv/
+.env*
+!.env.example
+.aws/
+.agents/
+.codex/
+.pg/
+.browser/
+__pycache__/
+*.pyc
+staticfiles/
+.ruff_cache/
+TASK2_INSTRUCTIONS.md

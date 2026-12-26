@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="banner">
+<div><small>EMPLOYEE RECOGNITION</small><h1>Make someone’s day.</h1>
+Share a thank-you with the whole team.</div>
+<svg viewBox="0 0 300 140" aria-hidden="true">
+<path d="M0 115 C125 168 132 18 73 59 S135 142 197 65" stroke="#18594f" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<g stroke="#173e37" stroke-width="2.5" stroke-linejoin="round">
+<path fill="#fffdf5" d="M130 47L265 13 207 111 187 73Z"/>
+<path fill="#ffa281" d="M265 13L187 73 182 104 170 64Z"/>
+<path fill="#eb684b" d="M182 104L187 73 195 87Z"/>
+<path fill="#ffcd55" d="M111 12L116 26 130 31 116 36 111 50 106 36 92 31 106 26Z"/>
+<path fill="#fff" d="M263 75L267 86 278 90 267 94 263 106 259 94 248 90 259 86Z"/>
+</g></svg></div>
+<div class="grid">
+<section class="panel">
+<h2>Send kudos</h2>
+<form id="compose">
+<label for="search">Find a colleague</label>
+<input id="search" type="search" placeholder="Search by name" autocomplete="off">
+<label for="recipient">To</label>
+<select id="recipient" required></select>
+<button type="button" class="quiet" id="morePeople" hidden>More colleagues</button>
+<p id="directoryNote" role="status"></p>
+<label for="message">Message <span id="count">0 / 500</span></label>
+<textarea id="message" rows="5" required placeholder="What did they do that made a difference?"></textarea>
+<p>Visible to all employees</p>
+<button id="submit">Send kudos ↗</button>
+<div role="status" id="notice"></div>
+</form></section>
+<section>
+<div class="row"><h2>Team feed</h2><button id="refresh" class="quiet">↻ Refresh</button></div>
+{% if perms.kudos.moderate %}
+<label for="mode">Moderator view</label>
+<select id="mode"><option value="">Team feed</option><option value="visible">Review visible</option><option value="hidden">Review hidden</option></select>
+{% endif %}
+<div id="posts"></div><div role="status" id="feedNote"></div>
+<button class="quiet" id="more" hidden>Load more</button>
+</section></div>
+<script src="{% static 'app.js' %}"></script>
+{% endblock %}

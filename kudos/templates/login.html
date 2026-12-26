@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="login panel">
+<div class="star">✳</div>
+<h1>Welcome back</h1>
+<p>Sign in to send kudos to your colleagues.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<button>Sign in →</button></form>
+</section>
+{% endblock %}

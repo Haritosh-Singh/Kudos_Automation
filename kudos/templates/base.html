@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kudos · Employee portal</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<header><nav><strong><span class="star">✳</span> Kudos</strong>
+{% if user.is_authenticated %}
+<span>{{ user.label }}</span>
+<form action="/logout" method="post">{% csrf_token %}<button class="quiet">Sign out</button></form>
+{% endif %}</nav></header>
+<main>{% block content %}{% endblock %}</main>
+</body></html>
